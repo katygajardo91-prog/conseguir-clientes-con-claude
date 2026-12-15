@@ -24,7 +24,8 @@ Por [@kathygajardo](https://www.instagram.com/kathygajardo/)
 Instala esta skill para mí: descarga https://github.com/katygajardo91-prog/conseguir-clientes-con-claude/releases/latest/download/conseguir-clientes.zip, descomprímela en mi carpeta personal de skills de Claude (.claude/skills, dentro de mi carpeta de usuario) y dime cuando esté lista.
 ```
 
-4. Cuando diga que está lista, abre una conversación nueva en la misma carpeta.
+4. Claude te pedirá permiso para descargar y guardar la skill: acéptalo.
+5. Cuando diga que está lista, abre una conversación nueva en la misma carpeta.
 
 **Otra forma, sin mensaje:** [descarga el ZIP](https://github.com/katygajardo91-prog/conseguir-clientes-con-claude/releases/latest/download/conseguir-clientes.zip)
 y, sin descomprimirlo, súbelo en [Claude → Skills](https://claude.ai/customize/skills) → **+** → **Crear skill** → **Subir una skill**.
