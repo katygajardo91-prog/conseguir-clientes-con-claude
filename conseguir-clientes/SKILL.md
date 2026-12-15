@@ -101,13 +101,16 @@ Prioridad: `alta` si es una queja del tipo 1 y hay cómo contactarlo; `media` en
 
 Si después de filtrar faltan negocios, haz **una** búsqueda más con la zona siguiente. Después, entrega lo que haya.
 
-### 5 · Verificar y escribir
-Sigue `referencias/verificar.md` con los negocios elegidos. Después **abre `referencias/mensajes.md`** y síguelo con lo que diga «Cómo escribe» en
-`aprendizaje.md`: un WhatsApp si hay teléfono, y un correo con asunto **solo si está verificado**. Escribe todos, pásalos por el filtro de esa guía y reescribe los que
-fallen **antes** de guardar. Es el paso más importante: un mensaje genérico no sirve aunque el negocio sea bueno.
-
-Antes de escribirle a cada correo verificado, busca en Gmail `to:<correo>` y `from:<correo>`, y en los borradores. Si la persona ya habló con ese
-negocio, es un repetido: anótalo en `contactados.csv` como `enviado` y no lo entregues.
+### 5 · Verificar y escribir (todos los pasos, en orden, también la primera vez)
+1. **Correos**: verifícalos con `referencias/verificar.md`.
+2. **Gmail**: por cada correo verificado, busca `to:<correo> OR from:<correo>` y mira los borradores. Si la persona ya habló con ese negocio, es un repetido:
+   anótalo en `contactados.csv` como `enviado` y no lo entregues. Sin esta búsqueda no se crea el borrador.
+3. **Web**: por cada negocio elegido que tenga web propia, lee su página de inicio con `apify/rag-web-browser` (`referencias/buscar.md`, «Conocer el negocio»). Ahí suele estar el
+   detalle que hace único al mensaje. Comprueba también que tu razón siga en pie: si ya tienen resuelto lo que vende la persona, descártalo.
+4. **Escribir**: abre `referencias/mensajes.md` y síguelo con lo que diga «Cómo escribe» en `aprendizaje.md`. Un WhatsApp si hay teléfono, y un correo con asunto **solo si está
+   verificado**.
+5. **Filtro**: escribe todos, pásalos por el filtro de esa guía y reescribe los que fallen **antes** de guardar. Es el paso más importante: un mensaje genérico no sirve aunque el
+   negocio sea bueno.
 
 ### 6 · Guardar (en este orden, para no perder nada)
 1. Una línea por negocio en `contactados.csv` (`referencias/sin-repetir.md`, «Al guardar»).

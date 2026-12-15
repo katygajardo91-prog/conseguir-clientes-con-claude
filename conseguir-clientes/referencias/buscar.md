@@ -92,7 +92,8 @@ De aquí sale lo que hace personal al mensaje (`mensajes.md`):
 ```
 
 Mira qué ofrecen, cómo se reserva o se pide y quién atiende. Cuesta un cuarto de centavo. Si no abre, sigue sin ella y no repitas. **Que algo no aparezca en lo que leíste no prueba que no
-exista**: si tu razón depende de eso, dilo como «no encontré» o pregúntalo.
+exista**: si tu razón depende de eso, dilo como «no encontré» o pregúntalo. Además, solo ves **texto**: no digas nada de
+fotos, colores, diseño ni de cómo se ve la página o la ficha.
 
 ### ¿Ese teléfono puede tener WhatsApp?
 Google Maps no lo dice. Guíate por el número y pon `tipo_telefono`:

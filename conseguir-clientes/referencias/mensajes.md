@@ -80,7 +80,7 @@ Cambia también dónde lo dices y cómo cierras: con pregunta, con ofrecimiento 
 ### Correo
 - **Asunto**: de 2 a 5 palabras, con la primera letra en mayúscula, como el que pondría un conocido. Sale del dato y cumple lo que dice: «Los sábados en
   la tarde», «La carta de los domingos». Sin «Propuesta», «Oportunidad», «Idea para…», «Re:», signos de exclamación ni el nombre de tu negocio.
-- **Saludo**: «Hola, Carolina:» solo si firma las respuestas a las reseñas o la web la presenta como quien atiende. Si no, «Hola:» o «Buenas:».
+- **Saludo**, siempre: «Hola, Carolina:» solo si firma las respuestas a las reseñas o la web la presenta como quien atiende. Si no, «Hola:» o «Buenas:».
   «Hola, equipo de…» es saludo de plantilla: evítalo.
 - **Cuerpo**: de 45 a 90 palabras sin contar la firma. Párrafos de 1 a 3 líneas, texto simple, sin viñetas ni negritas.
 - **Firma**: el nombre y, abajo, su negocio. Su web solo aquí; es el único link.
@@ -100,6 +100,8 @@ Con **todos** escritos, léelos como quien atiende ese negocio, con 30 correos s
 
 1. **Cambio de nombre.** Pon otro negocio del mismo rubro. Si el mensaje sigue sirviendo, es genérico.
 2. **Sin el comienzo.** Borra la primera frase. Si el resto funciona igual, el comienzo era un adorno.
+   Y mira que el asunto, el comienzo y la idea hablen **de lo mismo que la persona resuelve**: una fotógrafa no abre con que falta el precio en la ficha, aunque sea cierto. Esa es la
+   razón de otra persona. Si para ese negocio no hay una propia, no lo entregues.
 3. **Verdad.** Cada dato está en los resultados de ese negocio, con su número exacto. Nada supuesto contado como hecho.
 4. **En voz alta.** ¿Se lo dirías así a alguien en la puerta de su local? Si suena a folleto, no.
 5. **Olor a venta.** Fuera: «ayudo a negocios como el suyo», potenciar, optimizar, impulsar, «siguiente nivel», solución, estrategia, «presencia digital»,
