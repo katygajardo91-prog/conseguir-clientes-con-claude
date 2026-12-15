@@ -50,6 +50,7 @@ un permiso distinto y deja detenida la tarea automática.
 - **Pide clientes** («búscame 20 centros de estética en Santiago») → el flujo de abajo.
 - **Pide que sea automático** («todos los días», «de lunes a viernes a las 9») → `referencias/tarea-programada.md`.
 - **Cambia su perfil** («ahora vendo otra cosa», «trátalos de usted») → actualiza `perfil.md` y muéstrale qué cambió.
+- **Al perfil le falta «Qué puedo mostrar gratis» o «Así escribo yo»** (versiones anteriores) → agrega esas líneas y pídeselas una sola vez, sin frenar la búsqueda.
 - **Corrige un mensaje** («más corto», «no digas eso») → corrige y pregunta una vez si lo guardas para todos. Si dice
   que sí, anótalo en «Mis reglas para los mensajes» de `perfil.md`.
 - **Cuenta qué pasó** («este me respondió», «ese no me sirve», o pega los resultados del panel) → `referencias/aprender.md`.
@@ -84,22 +85,26 @@ este orden:
 - los que son como los que la persona dijo que no le sirven (`aprendizaje.md`).
 
 ### 4 · Encontrar la razón para escribirles
+Lee todo lo que trajo cada negocio, no solo las quejas: horarios, temas de las reseñas, respuestas del dueño, novedades y su web (`referencias/buscar.md`, «Conocer el negocio»).
+
 Para cada negocio que queda, busca **una** razón real, conectada con el problema que resuelve la persona. En orden:
 1. **Una queja que se repite o es reciente** (menos de 18 meses) y que ese producto o servicio arregla. Ejemplo: varias
    reseñas dicen que nadie contesta el WhatsApp y la persona vende atención automática.
 2. **Algo que falta a la vista** y que la persona resuelve: no tiene web, no responde sus reseñas, tiene pocas.
-3. **Algo bueno que se puede aprovechar**: muy buena nota y muchas reseñas, pero sin web o sin forma de reservar.
+3. **Algo bueno o nuevo que se puede aprovechar**: lo que sus clientes más nombran, un producto o servicio que están ofreciendo ahora, o muy buena nota sin web ni
+   forma de reservar. No hace falta una queja: basta con que lo que vende la persona lo haga lucir o lo haga más fácil.
 
 Si no hay ninguna razón honesta, descártalo. Una queja sobre algo que la persona **no** resuelve no es una razón.
+«Venden tal cosa» tampoco: eso lo sabe cualquiera.
 Una sola reseña no es «tus clientes se quejan»: es «vi una reseña que comentaba…».
 Prioridad: `alta` si es una queja del tipo 1 y hay cómo contactarlo; `media` en los demás.
 
 Si después de filtrar faltan negocios, haz **una** búsqueda más con la zona siguiente. Después, entrega lo que haya.
 
 ### 5 · Verificar y escribir
-Sigue `referencias/verificar.md` con los negocios elegidos. Después escribe con `referencias/mensajes.md` y con lo que diga «Cómo escribe» en
-`aprendizaje.md`: un WhatsApp si hay teléfono, y
-un correo **solo si está verificado**.
+Sigue `referencias/verificar.md` con los negocios elegidos. Después **abre `referencias/mensajes.md`** y síguelo con lo que diga «Cómo escribe» en
+`aprendizaje.md`: un WhatsApp si hay teléfono, y un correo con asunto **solo si está verificado**. Escribe todos, pásalos por el filtro de esa guía y reescribe los que
+fallen **antes** de guardar. Es el paso más importante: un mensaje genérico no sirve aunque el negocio sea bueno.
 
 Antes de escribirle a cada correo verificado, busca en Gmail `to:<correo>` y `from:<correo>`, y en los borradores. Si la persona ya habló con ese
 negocio, es un repetido: anótalo en `contactados.csv` como `enviado` y no lo entregues.
@@ -121,6 +126,7 @@ los correos en el panel.
 Breve:
 - cuántos clientes nuevos y de qué zona;
 - los 3 mejores: nombre, razón en una frase y por dónde escribirles;
+- un correo completo, con su asunto, para que vea cómo suenan;
 - cuántos borradores hay en Gmail (con correo verificado) y cuántos WhatsApp en el panel, con la ruta de `panel.html`;
 - qué aprendiste, si hubo algo nuevo (`referencias/aprender.md`, parte 4);
 - si entregaste menos de lo pedido, por qué;

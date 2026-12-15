@@ -10,6 +10,8 @@ Por [@kathygajardo](https://www.instagram.com/kathygajardo/)
 
 - **No repite negocios**: guarda la lista de todos los que ya te entregó y la revisa en cada búsqueda.
 - **Verifica los correos**: solo crea un borrador si el verificador confirma que el buzón existe.
+- **Mensajes que no suenan a venta ni a robot**: cada correo lleva su asunto y parte con un detalle real de ese negocio, conectado con lo que tú
+  haces. Antes de entregártelos los pasa por un filtro y reescribe los que servirían para cualquiera.
 - **Mejora con el uso**: mira quién te respondió, qué rebotó y cómo cambias los mensajes, y lo aplica en la búsqueda siguiente.
 
 ## Qué necesitas
@@ -49,7 +51,8 @@ No tienes que copiar ninguna clave.
 Quiero conseguir clientes
 ```
 
-Claude te pregunta qué vendes, a quién y qué problema resuelves. Respondes una sola vez y lo guarda.
+Claude te pregunta qué vendes, a quién, qué problema resuelves y qué puedes mostrar gratis. Si además le pegas un mensaje que hayas escrito tú,
+copia tu manera de hablar. Respondes una sola vez y lo guarda.
 
 **Para buscar clientes:**
 
@@ -81,7 +84,7 @@ Lo aprendido queda en `aprendizaje.md`, en tu carpeta. Con pocos resultados son 
 
 ## Cuánto gasta
 Cerca de 1 centavo de dólar por negocio revisado. El plan gratis de Apify alcanza para revisar unos 450 negocios al mes. Verificar un correo
-cuesta una décima de centavo. Para entregarte 20 clientes revisa unos 30. Si quieres 20 todos los días hábiles, el crédito gratis dura unas 3 semanas; el plan Starter cuesta 19 dólares al mes.
+cuesta una décima de centavo, y leer la web de un negocio elegido, un cuarto de centavo. Para entregarte 20 clientes revisa unos 30. Si quieres 20 todos los días hábiles, el crédito gratis dura unas 3 semanas; el plan Starter cuesta 19 dólares al mes.
 (Precios de diciembre de 2026: revísalos en [apify.com/pricing](https://apify.com/pricing).)
 
 ## Bueno saber
@@ -89,7 +92,7 @@ cuesta una décima de centavo. Para entregarte 20 clientes revisa unos 30. Si qu
 - Google Maps no dice si un teléfono tiene WhatsApp. El panel avisa cuando parece fijo.
 - Un correo verificado puede rebotar igual si el buzón se cierra después, pero el riesgo baja mucho. Los que no se pueden confirmar quedan
   sin borrador, para escribirles por WhatsApp.
-- Claude puede equivocarse: lee cada mensaje antes de enviarlo.
+- Claude puede equivocarse: lee cada mensaje antes de enviarlo. Ofrece solo lo que de verdad puedas cumplir.
 - Escribe a pocos, con un motivo real, y respeta a quien pida que no le escribas más. Revisa las reglas de tu país sobre contacto comercial.
 - Tu perfil y tus clientes quedan en tu computador. Claude, Apify (con sus herramientas de Google Maps y de verificación de correos) y Gmail
   procesan lo necesario para hacer el trabajo. En Gmail solo busca los mensajes de los negocios que te entregó y los avisos de rebote.

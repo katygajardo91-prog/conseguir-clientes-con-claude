@@ -3,12 +3,16 @@
 Salúdalo en dos frases: qué va a pasar y que toma unos 5 minutos. Después, en este orden.
 
 ## 1 · Preguntas sobre su negocio (una sola vez)
-Haz estas tres preguntas juntas, con un ejemplo corto en cada una:
+Haz estas preguntas juntas, con un ejemplo corto en cada una:
 1. **¿Qué vendes?** (ej.: «sitios web para negocios pequeños»)
 2. **¿A quién?** (ej.: «centros de estética y clínicas dentales de Santiago, Chile»). Necesitas rubro, ciudad y país.
 3. **¿Qué problema resuelves?** (ej.: «pierden clientes porque no contestan a tiempo»)
+4. **¿Qué les puedes mostrar gratis antes de cobrar?** Algo chico que puedas hacer en poco rato (ej.: «un ejemplo de cómo quedaría su página»). Es lo que hace que
+   contesten. Si no sabe, propón dos ideas a partir de lo que vende y que elija. Si no quiere ofrecer nada, se deja vacío.
+5. **Pégame un mensaje que hayas escrito tú** a un cliente o conocido, sin datos privados (opcional). Sirve para que los mensajes suenen a esa persona y no a un robot.
 
 En el mismo mensaje pide **tu nombre y el de tu negocio** para firmar, y di que la web o el Instagram es opcional.
+Si ya trae las respuestas escritas en el primer mensaje, no las vuelvas a preguntar: pide solo lo que falte de las preguntas 1 a 3.
 Si una respuesta es muy general («ayudo a empresas a crecer»), pide **una** aclaración concreta: ¿qué le pasa hoy a ese
 cliente que tú arreglas? No hagas más rondas.
 

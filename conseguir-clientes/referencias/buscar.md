@@ -36,6 +36,7 @@ Herramienta `call-actor` del conector de Apify, con el actor **`compass/crawler-
     "maxCrawledPlacesPerSearch": 30,
     "language": "es-419",
     "scrapeContacts": true,
+    "scrapePlaceDetailPage": true,
     "maxReviews": 5,
     "reviewsSort": "lowestRanking",
     "reviewsOrigin": "google",
@@ -49,6 +50,7 @@ Herramienta `call-actor` del conector de Apify, con el actor **`compass/crawler-
 
 - **Una sola palabra y una sola zona por llamada.** `N` es por palabra: con tres palabras se paga el triple.
 - `maxTotalChargeUsd` = `N × 0,015`. Es el tope de gasto: no lo quites nunca.
+- `scrapePlaceDetailPage` trae horarios, temas de las reseñas, preguntas y novedades. No cuesta más: ese cobro ya va incluido al pedir reseñas.
 - `language`: `es-419` en Latinoamérica, `es` en España, o el idioma del país.
 - No actives nada más (leads de empresas, redes sociales, verificación de correos, filtros) **en este actor**: se cobra aparte y en el plan
   gratis es caro. Los correos se verifican después, con otro más barato. `maximumLeadsEnrichmentRecords` siempre en 0 o sin poner.
@@ -62,7 +64,9 @@ usa los resultados que alcanzó a guardar.
 ## Leer los resultados
 `get-dataset-items` con el `datasetId`, de 10 en 10 (`limit: 10`, `offset: 0, 10, 20…`), y solo estos campos:
 
-`title,placeId,categoryName,address,city,website,phoneUnformatted,emails,instagrams,totalScore,reviewsCount,reviewsDistribution,permanentlyClosed,temporarilyClosed,url,reviews`
+`title,placeId,categoryName,address,city,website,phoneUnformatted,emails,instagrams,totalScore,reviewsCount,reviewsDistribution,permanentlyClosed,temporarilyClosed,url,reviews,reviewsTags,openingHours,description,additionalInfo,questionsAndAnswers,ownerUpdates,tableReservationLinks`
+
+No todos los negocios traen todo: lo que falte, no se supone.
 
 De cada reseña importan `text`, `stars`, `publishedAtDate` y `responseFromOwnerText`. Llegan primero las de peor nota, así que
 mira siempre la fecha y compárala con `totalScore`: una queja de hace 4 años en un negocio con 4,8 no es un problema actual.
@@ -70,6 +74,25 @@ mira siempre la fecha y compárala con `totalScore`: una queja de hace 4 años e
 El correo viene de la web del negocio (`emails`). Muchos negocios no tienen: es normal, a esos se les escribe por WhatsApp.
 Si hay varios, prefiere el general del negocio (contacto@, hola@, info@) que tenga el mismo dominio de su web, o un Gmail
 con el nombre del negocio. Todavía no está confirmado: falta verificarlo (`verificar.md`). Descarta correos de ejemplo, de la empresa que hizo la web o de plataformas.
+
+### Conocer el negocio (solo los que pasaron el filtro)
+De aquí sale lo que hace personal al mensaje (`mensajes.md`):
+- `reviewsTags`: los temas que más repiten los clientes y cuántas veces. Es lo que el negocio hace bien, en palabras de su gente.
+- `openingHours`: cuándo cierran. `questionsAndAnswers`: qué les preguntan. `ownerUpdates`: qué hay de nuevo.
+- `responseFromOwnerText`: si responden, cómo hablan y, a veces, el nombre de quien firma.
+- **Su web**, si es propia (no Instagram, Facebook ni Linktree). Lee solo la página de inicio, una vez por negocio, con `call-actor`:
+
+```json
+{
+  "actor": "apify/rag-web-browser",
+  "input": { "query": "https://…", "maxResults": 1, "outputFormats": ["markdown"], "removeElementsCssSelector": "script, style, noscript, svg" },
+  "callOptions": { "maxTotalChargeUsd": 0.01 },
+  "waitSecs": 45
+}
+```
+
+Mira qué ofrecen, cómo se reserva o se pide y quién atiende. Cuesta un cuarto de centavo. Si no abre, sigue sin ella y no repitas. **Que algo no aparezca en lo que leíste no prueba que no
+exista**: si tu razón depende de eso, dilo como «no encontré» o pregúntalo.
 
 ### ¿Ese teléfono puede tener WhatsApp?
 Google Maps no lo dice. Guíate por el número y pon `tipo_telefono`:
@@ -87,7 +110,7 @@ Google Maps no lo dice. Guíate por el número y pon `tipo_telefono`:
 Los que claramente son de casa u oficina van como `fijo`: algunos negocios igual tienen WhatsApp ahí.
 
 ## Cuánto cuesta (precios de diciembre de 2026; pueden cambiar)
-Cerca de **1 centavo de dólar por negocio revisado** en el plan gratis, que trae 5 dólares al mes: unos 450 negocios. Verificar correos suma muy poco: una décima de centavo por correo.
+Cerca de **1 centavo de dólar por negocio revisado** en el plan gratis, que trae 5 dólares al mes: unos 450 negocios. Verificar un correo suma una décima de centavo, y leer la web de un negocio elegido, un cuarto de centavo.
 Para entregar 20 clientes se revisan unos 30 (unos 30 centavos). Si la persona quiere 20 **todos** los días hábiles, el plan
 gratis alcanza para unas 3 semanas al mes. Dile eso cuando programe la tarea, y las dos salidas: pedir 10 al día o pasar al plan
 Starter (19 dólares al mes). La decisión y el pago son suyos.
