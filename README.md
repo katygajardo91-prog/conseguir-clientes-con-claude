@@ -8,6 +8,10 @@ aprietas enviar.
 
 Por [@kathygajardo](https://www.instagram.com/kathygajardo/)
 
+- **No repite negocios**: guarda la lista de todos los que ya te entregó y la revisa en cada búsqueda.
+- **Verifica los correos**: solo crea un borrador si el verificador confirma que el buzón existe.
+- **Mejora con el uso**: mira quién te respondió, qué rebotó y cómo cambias los mensajes, y lo aplica en la búsqueda siguiente.
+
 ## Qué necesitas
 | | Costo |
 |---|---|
@@ -68,17 +72,30 @@ crear borradores. Tu computador tiene que estar encendido y con Claude abierto a
 Abre **panel.html**, en tu carpeta **clientes-con-claude**. Ahí está cada negocio con la razón para escribirle, el mensaje de WhatsApp con su
 botón de copiar y el correo. Marca **Ya le escribí** para ir avanzando.
 
+## Cómo hacer que busque mejor
+- En el panel, elige **¿Qué pasó?** en cada negocio. Después toca **Copiar resultados para Claude** y pégalo en el chat.
+- Dile lo que no te sirve y por qué: «no me traigas cadenas», «los de este barrio no me interesan».
+- Edita los borradores antes de enviarlos: Claude compara y aprende cómo escribes.
+
+Lo aprendido queda en `aprendizaje.md`, en tu carpeta. Con pocos resultados son solo pistas; mientras más le cuentes, mejor elige.
+
 ## Cuánto gasta
-Cerca de 1 centavo de dólar por negocio revisado. El plan gratis de Apify alcanza para revisar unos 450 negocios al mes. Para entregarte 20
-clientes revisa unos 30. Si quieres 20 todos los días hábiles, el crédito gratis dura unas 3 semanas; el plan Starter cuesta 19 dólares al mes.
+Cerca de 1 centavo de dólar por negocio revisado. El plan gratis de Apify alcanza para revisar unos 450 negocios al mes. Verificar un correo
+cuesta una décima de centavo. Para entregarte 20 clientes revisa unos 30. Si quieres 20 todos los días hábiles, el crédito gratis dura unas 3 semanas; el plan Starter cuesta 19 dólares al mes.
 (Precios de diciembre de 2026: revísalos en [apify.com/pricing](https://apify.com/pricing).)
 
 ## Bueno saber
 - Muchos negocios no publican su correo. A esos les escribes por WhatsApp.
 - Google Maps no dice si un teléfono tiene WhatsApp. El panel avisa cuando parece fijo.
+- Un correo verificado puede rebotar igual si el buzón se cierra después, pero el riesgo baja mucho. Los que no se pueden confirmar quedan
+  sin borrador, para escribirles por WhatsApp.
 - Claude puede equivocarse: lee cada mensaje antes de enviarlo.
 - Escribe a pocos, con un motivo real, y respeta a quien pida que no le escribas más. Revisa las reglas de tu país sobre contacto comercial.
-- Tu perfil y tus clientes quedan en tu computador. Claude, Apify y Gmail procesan lo necesario para hacer el trabajo.
+- Tu perfil y tus clientes quedan en tu computador. Claude, Apify (con sus herramientas de Google Maps y de verificación de correos) y Gmail
+  procesan lo necesario para hacer el trabajo. En Gmail solo busca los mensajes de los negocios que te entregó y los avisos de rebote.
+
+## Cómo actualizarla
+Si ya la tenías, pega otra vez el mensaje de instalación y di «reemplaza la versión anterior». Tu perfil y tus clientes no se pierden.
 
 ## Licencia
 [MIT](LICENSE). Apify, Google Maps, Gmail y WhatsApp son de sus dueños; esta skill no está afiliada a ellos.

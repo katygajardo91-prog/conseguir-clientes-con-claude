@@ -13,11 +13,15 @@ Si una respuesta es muy general («ayudo a empresas a crecer»), pide **una** ac
 cliente que tú arreglas? No hagas más rondas.
 
 Crea la carpeta de trabajo (ver `SKILL.md`) y guarda `perfil.md` a partir de `plantillas/perfil.md`. Crea también:
-- `contactados.csv` con solo esta línea: `placeId;nombre;telefono;correo;fecha;estado`
+- `contactados.csv` con solo esta línea: `placeId;nombre;telefono;correo;fecha;estado;web;zona;motivo`
 - `busquedas.md` con el título `# Búsquedas`
+- `aprendizaje.md` a partir de `plantillas/aprendizaje.md`
 - `panel.html`: copia exacta de `plantillas/panel.html` (con un solo comando, `cp` o `Copy-Item`; es el único paso que usa la terminal. Si no
   puedes, léela y escríbela igual, sin cambiarle nada)
 - `datos/indice.js` con `window.DIAS = [];`
+
+Si ya escribió a algunos negocios antes de usar esta skill y quiere evitarlos, puede pasarte la lista: agrégalos con estado `no contactar`.
+Menciónalo en una frase, sin esperar respuesta.
 
 Muéstrale el perfil en pocas líneas y dile que puede cambiarlo cuando quiera, solo pidiéndolo.
 
@@ -37,7 +41,7 @@ La cuenta y el permiso los hace la persona: tú no creas cuentas, no escribes co
 
 ## 3 · Conectar Gmail
 Mismo camino: busca **Gmail** → **Conectar** → elige la cuenta con la que vende. Explícale: «Solo voy a dejar borradores. El
-botón de enviar lo aprietas tú». Si no usa Gmail o no quiere conectarlo, sigue: los correos quedan en el panel para copiar.
+botón de enviar lo aprietas tú. También miraré si esos negocios respondieron o si un correo rebotó, para buscar mejor la próxima vez». Si no usa Gmail o no quiere conectarlo, sigue: los correos quedan en el panel para copiar.
 
 ## 4 · Comprobar
 Si después de conectar no ves las herramientas, pídele que abra una conversación nueva en la misma carpeta y escriba
@@ -48,4 +52,4 @@ Para comprobar Apify no hagas una búsqueda de prueba aparte: la primera búsque
 ## 5 · Primera búsqueda
 Ofrece empezar con **5 clientes** de su rubro y ciudad (unos 10 centavos de dólar del crédito gratis) para que vea
 cómo quedan los mensajes antes de pedir más. Con su sí, sigue el flujo de `SKILL.md`. Al mostrar el resultado pregunta:
-«¿Los mensajes suenan a ti?» y guarda lo que corrija.
+«¿Los mensajes suenan a ti? ¿Alguno de estos negocios no te sirve?» y guarda lo que corrija (`aprender.md`).

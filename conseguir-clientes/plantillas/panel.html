@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es">
+<!-- panel-version: 2 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,6 +34,7 @@ h3{font-size:1rem;margin:0}
 .mensaje{white-space:pre-wrap;overflow-wrap:anywhere}
 .acciones{display:flex;flex-wrap:wrap;gap:8px}
 .check{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:32px}
+.final{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 .check input{width:20px;height:20px;accent-color:var(--vino)}
 .vacio{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;padding:24px;margin-top:16px}
 footer{margin-top:40px;font-size:.875rem}
@@ -45,7 +47,9 @@ footer{margin-top:40px;font-size:.875rem}
 <div class="barra" id="barra">
   <label class="campo">Día <select id="dia"></select></label>
   <label class="campo">Mostrar <select id="filtro"><option value="pendientes">Pendientes</option><option value="todos">Todos</option></select></label>
+  <button type="button" id="resultados">Copiar resultados para Claude</button>
 </div>
+<p class="suave" id="ayuda">Marca qué pasó con cada negocio. Después toca «Copiar resultados para Claude» y pégalo en el chat: así tus próximas búsquedas mejoran. Los que ya escribiste están en Mostrar: Todos.</p>
 <div id="lista" aria-live="polite"></div>
 <footer class="suave">Claude escribe; tú revisas y envías.</footer>
 </main>
@@ -75,6 +79,27 @@ footer{margin-top:40px;font-size:.875rem}
   }
   function leer(k) { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } }
   function marcar(k, v) { try { v ? localStorage.setItem(k, "1") : localStorage.removeItem(k); } catch (e) {} }
+
+  // Qué pasó con cada negocio: queda en este navegador hasta que la persona lo copia para Claude.
+  function notas() { try { return JSON.parse(localStorage.getItem("resultados") || "{}") || {}; } catch (e) { return {}; } }
+  function anotar(c, clave, cambio) {
+    var n = notas(), x = n[clave] || {};
+    x.nombre = c.nombre; x.placeId = c.placeId || ""; x.cuando = Date.now();
+    for (var k in cambio) x[k] = cambio[k];
+    n[clave] = x;
+    try { localStorage.setItem("resultados", JSON.stringify(n)); } catch (e) {}
+  }
+  function textoResultados() {
+    var n = notas(), limite = Date.now() - 60 * 864e5, lineas = [];
+    Object.keys(n).forEach(function (k) {
+      var x = n[k], p = [];
+      if (x.cuando < limite) return;
+      if (x.escrito) p.push("le escribí");
+      if (x.paso) p.push(x.paso);
+      if (p.length) lineas.push("- " + x.nombre + (x.placeId ? " (" + x.placeId + ")" : "") + ": " + p.join("; "));
+    });
+    return lineas.length ? "Estos son los resultados de mis clientes. Anótalos y aprende de ellos:\n" + lineas.join("\n") : "";
+  }
 
   function copiar(texto, boton) {
     var antes = boton.textContent;
@@ -122,8 +147,11 @@ footer{margin-top:40px;font-size:.875rem}
         botonCopiar("Copiar número", c.telefono)));
       a.appendChild(s);
     }
-    if (c.correo && c.mensaje_correo) {
-      var g = poner(el("section"), el("h3", "", "Correo · " + c.correo));
+    if (c.correo && c.correo_estado === "sin_confirmar") {
+      a.appendChild(poner(el("section"), el("h3", "", "Correo · " + c.correo),
+        el("p", "suave", "No se pudo confirmar que este correo exista. Para que no rebote, escríbele por WhatsApp.")));
+    } else if (c.correo && c.mensaje_correo) {
+      var g = poner(el("section"), el("h3", "", (c.correo_estado === "verificado" ? "Correo verificado · " : "Correo · ") + c.correo));
       poner(g, el("p", "suave", c.borrador ? "El borrador ya está en tu Gmail: revísalo y envíalo." : "Este no quedó en Gmail: cópialo desde aquí."),
         el("p", "", "Asunto: " + (c.asunto || "")), el("p", "mensaje", c.mensaje_correo),
         poner(el("div", "acciones"),
@@ -133,8 +161,15 @@ footer{margin-top:40px;font-size:.875rem}
       a.appendChild(g);
     }
     var check = el("input"); check.type = "checkbox"; check.checked = leer(clave);
-    check.onchange = function () { marcar(clave, check.checked); pintar(); };
-    poner(a, poner(el("label", "check"), check, el("span", "", "Ya le escribí")));
+    check.onchange = function () { marcar(clave, check.checked); anotar(c, clave, { escrito: check.checked }); pintar(); };
+    var paso = el("select"), actual = (notas()[clave] || {}).paso || "";
+    [["", "Todavía nada"], ["me respondió", "Me respondió"], ["ya es cliente", "Ya es cliente"], ["el número no existe", "El número no existe"],
+      ["no me sirve", "No me sirve"]].forEach(function (o) {
+      var op = el("option", "", o[1]); op.value = o[0]; op.selected = o[0] === actual; paso.appendChild(op);
+    });
+    paso.onchange = function () { anotar(c, clave, { paso: paso.value }); };
+    poner(a, poner(el("div", "final"), poner(el("label", "check"), check, el("span", "", "Ya le escribí")),
+      poner(el("label", "check"), el("span", "", "¿Qué pasó?"), paso)));
     return a;
   }
 
@@ -163,11 +198,16 @@ footer{margin-top:40px;font-size:.875rem}
   }
 
   if (!dias.length) {
-    $("barra").hidden = true; $("barra").style.display = "none";
+    $("barra").style.display = $("ayuda").style.display = "none";
     $("lista").appendChild(el("p", "vacio", "Todavía no hay clientes. Escríbele a Claude, por ejemplo: «Búscame 10 centros de estética en Santiago»."));
     return;
   }
   dias.forEach(function (d) { var o = el("option", "", fechaBonita(d)); o.value = d; $("dia").appendChild(o); });
+  $("resultados").onclick = function () {
+    var t = textoResultados(), b = $("resultados");
+    if (t) return copiar(t, b);
+    b.textContent = "Primero marca algún negocio"; setTimeout(function () { b.textContent = "Copiar resultados para Claude"; }, 2200);
+  };
   $("dia").onchange = cargar; $("filtro").onchange = pintar;
   cargar();
 })();

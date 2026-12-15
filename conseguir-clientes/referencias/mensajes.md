@@ -4,7 +4,8 @@ El objetivo es que **respondan**, no vender en el primer mensaje. Cada uno parte
 mismo texto sirve para otro negocio cambiando el nombre, está mal.
 
 ## Siempre
-- Usa el trato, el tono y «Mis reglas para los mensajes» de `perfil.md`. Español natural del país del negocio.
+- Usa el trato, el tono y «Mis reglas para los mensajes» de `perfil.md`, y «Cómo escribe» de `aprendizaje.md`. Eso manda sobre los ejemplos de
+  abajo, salvo la última línea del correo, que va siempre. Español natural del país del negocio.
 - Orden: lo que viste de **su** negocio → por qué importa → qué haces tú, en una frase → **una** pregunta fácil de contestar.
 - Di el problema con respeto: no acuses, no exageres, no copies la queja entera ni nombres a quien la escribió.
   - Bien: «Vi en sus reseñas que a un par de personas les costó que les respondieran por WhatsApp».

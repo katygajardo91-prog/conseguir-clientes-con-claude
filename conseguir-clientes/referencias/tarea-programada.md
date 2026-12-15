@@ -19,6 +19,7 @@ Texto de la tarea (completa lo que está entre corchetes, con la ruta completa d
 Usa la skill conseguir-clientes en modo automático.
 Búscame [20] [centros de estética] en [Santiago, Chile].
 Carpeta de trabajo: [/Users/ana/clientes-con-claude]
+No repitas negocios y usa solo correos verificados.
 Deja borradores en Gmail y los WhatsApp en el panel. No envíes nada.
 ```
 
@@ -31,7 +32,7 @@ Pídele que ahora mismo:
 1. abra **Programadas** en la pestaña Code, entre a la tarea, toque el lápiz y elija el modo de permisos **Aceptar ediciones**
    (Accept edits), para que pueda guardar los clientes sin preguntar;
 2. toque **Ejecutar ahora** (Run now);
-3. en cada permiso elija **Permitir siempre**. Solo para buscar en Apify, buscar y crear borradores en Gmail, y guardar en su
+3. en cada permiso elija **Permitir siempre**. Solo para buscar en Apify, leer y crear borradores en Gmail, y guardar en su
    carpeta. **Nunca** para enviar correos.
 
 Avísale que esa prueba es una búsqueda real: gasta crédito y deja clientes nuevos.
